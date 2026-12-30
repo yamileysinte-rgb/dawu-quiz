@@ -1700,7 +1700,7 @@ body.only-wrong .module-section.all-correct {
         <p class="sidebar-hint" id="unansweredHint">还有 30 题未作答</p>
         <button id="submitBtn" class="primary-btn wide" type="button">提交答案</button>
         <div class="sidebar-actions">
-          <button id="redoBtn" class="secondary-btn" type="button" hidden>再抽一套</button>
+          <button id="redoBtn" class="secondary-btn" type="button">换一套题</button>
           <button id="wrongOnlyBtn" class="secondary-btn" type="button" hidden>只看错题</button>
         </div>
         <div class="timer-row">
@@ -1710,7 +1710,7 @@ body.only-wrong .module-section.all-correct {
       </div>
       <div class="tip-card">
         <span class="tip-icon" aria-hidden="true">✦</span>
-        <p><strong>抽题规则</strong><br>每次随机抽 15 选择 + 15 填空；答错或漏答题下次抽选权重更高。</p>
+        <p><strong>抽题规则</strong><br>每次随机抽 15 选择 + 15 填空；没答完也可直接换一套题，答错或漏答题下次抽选权重更高。</p>
       </div>
     </aside>
   </main>
@@ -1738,7 +1738,7 @@ body.only-wrong .module-section.all-correct {
           <li>右侧答题卡可跳转题目，颜色表示作答 / 判分状态。</li>
           <li>答错或漏答题，下次抽选权重翻倍（最高 16 倍）；答对后权重逐步回落。</li>
           <li>计算题保留在 200 题题库中，不计入 15 + 15 随机抽选。</li>
-          <li>提交后自动判分；支持“只看错题”和“再抽一套”。</li>
+          <li>没答完也可以随时点“换一套题”重新抽题；提交后支持“只看错题”和“再抽一套”。</li>
         </ul>
         <p class="dialog-note">填空题判定兼容 ε₀/ε0、μ₀/mu0、√/sqrt 等常见写法；数值题允许合理误差，带单位的题目只需输入数值。</p>
         <p class="dialog-note">抽题权重会保存在当前浏览器中，刷新页面后仍会生效。</p>
@@ -5965,6 +5965,12 @@ window.QUIZ_QUESTIONS = [
   }
 
   function resetQuiz() {
+    if (!state.submitted) {
+      const answered = QUESTIONS.filter(isAnswered).length;
+      if (answered > 0 && !window.confirm("当前已有 " + answered + " 题作答，尚未提交。确定换一套新题吗？")) {
+        return;
+      }
+    }
     state.submitted = false;
     state.answers = {};
     state.results = {};
@@ -5989,7 +5995,7 @@ window.QUIZ_QUESTIONS = [
       bottomSubmitBtn.textContent = "提交答案";
     }
     const redoBtn = $("#redoBtn");
-    if (redoBtn) redoBtn.hidden = true;
+    if (redoBtn) redoBtn.hidden = false;
     const wrongOnlyBtn = $("#wrongOnlyBtn");
     if (wrongOnlyBtn) {
       wrongOnlyBtn.hidden = true;
