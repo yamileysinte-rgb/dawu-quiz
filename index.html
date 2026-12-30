@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="大学物理考点小测：30 道选择/填空题，提交后自动判分并显示答案与解析。">
+  <meta name="description" content="大学物理考点小测：从 200 题题库随机抽取 15 道选择题 + 15 道填空题，错题自动加权，提交后自动判分并显示解析。">
   <title>大物考点小测｜电磁学 · 波动光学 · 量子初步</title>
   <style>
 :root {
@@ -1391,6 +1391,26 @@ button {
   font-size: 12px !important;
 }
 
+.weight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+}
+
+.weight-row .secondary-btn {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
 .noscript {
   position: fixed;
   left: 16px;
@@ -1590,8 +1610,8 @@ body.only-wrong .module-section.all-correct {
       </span>
     </a>
     <div class="header-actions">
-      <span class="header-chip" id="headerTotal">30 题</span>
-      <span class="header-chip" id="headerTypeSummary">15 选择 · 15 填空</span>
+      <span class="header-chip" id="headerTotal">题库 200 题</span>
+      <span class="header-chip" id="headerTypeSummary">每次 15 选择 + 15 填空</span>
       <button class="ghost-btn" id="infoBtn" type="button">答题说明</button>
     </div>
   </header>
@@ -1601,17 +1621,18 @@ body.only-wrong .module-section.all-correct {
       <section class="hero-card" aria-label="练习介绍">
         <div class="hero-copy">
           <p class="eyebrow light">QUIZ · 电磁学 / 波动光学 / 量子初步</p>
-          <h2>把考点变成手感。<br><span id="heroLine">30 道小题，一次查漏补缺。</span></h2>
-          <p>覆盖静电场、稳恒磁场、电磁感应、波动光学与量子物理初步。提交后逐题判分，并显示正确答案与解析。</p>
+          <h2>把考点变成手感。<br><span id="heroLine">每次 30 题，错题自动加权。</span></h2>
+          <p>每次从 200 题题库随机抽取 15 道选择题 + 15 道填空题；答错或漏答题下次抽选权重更高。提交后逐题判分并显示解析。</p>
           <div class="hero-tags" aria-hidden="true">
             <span># 高斯定理</span>
             <span># 安培环路</span>
             <span># 光栅衍射</span>
             <span># 光电效应</span>
+            <span># 错题加权</span>
           </div>
         </div>
         <div class="hero-stats" aria-label="题库信息">
-          <div class="hero-stat"><strong id="heroTotal">30</strong><span>道题</span></div>
+          <div class="hero-stat"><strong id="heroTotal">30</strong><span>每次题量</span></div>
           <div class="hero-stat"><strong id="heroTypeCount">2</strong><span>题型</span></div>
           <div class="hero-stat"><strong>5</strong><span>模块</span></div>
         </div>
@@ -1628,6 +1649,7 @@ body.only-wrong .module-section.all-correct {
           <p class="eyebrow">QUIZ COMPLETE</p>
           <h2>本次答题完成</h2>
           <p class="result-sub" id="resultSummary">答对 0 题 / 共 30 题</p>
+          <p class="result-sub" id="weightResult" hidden>答错/漏答题已提高下次抽选权重</p>
           <div class="result-meta">
             <span><i class="dot green"></i>正确 <strong id="resultCorrect">0</strong></span>
             <span><i class="dot red"></i>错误 <strong id="resultWrong">0</strong></span>
@@ -1635,7 +1657,7 @@ body.only-wrong .module-section.all-correct {
             <span><i class="dot gray"></i>用时 <strong id="resultTime">00:00</strong></span>
           </div>
           <div class="result-actions">
-            <button class="primary-btn" id="resultRedoBtn" type="button">重新答题</button>
+            <button class="primary-btn" id="resultRedoBtn" type="button">再抽一套</button>
             <button class="secondary-btn" id="resultWrongBtn" type="button">只看错题</button>
           </div>
         </div>
@@ -1664,8 +1686,8 @@ body.only-wrong .module-section.all-correct {
         <div class="progress" id="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
           <span id="progressBar"></span>
         </div>
-        <select id="moduleJump" class="module-jump" aria-label="快速跳转到模块">
-          <option value="">快速跳转到模块…</option>
+        <select id="moduleJump" class="module-jump" aria-label="快速跳转到题型">
+          <option value="">快速跳转到题型…</option>
         </select>
         <div id="answerGrid" class="answer-grid" aria-label="题号导航"></div>
         <div class="legend" aria-hidden="true">
@@ -1678,7 +1700,7 @@ body.only-wrong .module-section.all-correct {
         <p class="sidebar-hint" id="unansweredHint">还有 30 题未作答</p>
         <button id="submitBtn" class="primary-btn wide" type="button">提交答案</button>
         <div class="sidebar-actions">
-          <button id="redoBtn" class="secondary-btn" type="button" hidden>重新答题</button>
+          <button id="redoBtn" class="secondary-btn" type="button" hidden>再抽一套</button>
           <button id="wrongOnlyBtn" class="secondary-btn" type="button" hidden>只看错题</button>
         </div>
         <div class="timer-row">
@@ -1688,13 +1710,13 @@ body.only-wrong .module-section.all-correct {
       </div>
       <div class="tip-card">
         <span class="tip-icon" aria-hidden="true">✦</span>
-        <p><strong>小提示</strong><br>填空/计算题支持常见写法：ε0/ε₀、mu0/μ0、sqrt/√；数值题允许合理误差，带单位题目直接输入数值即可。</p>
+        <p><strong>抽题规则</strong><br>每次随机抽 15 选择 + 15 填空；答错或漏答题下次抽选权重更高。</p>
       </div>
     </aside>
   </main>
 
   <footer class="site-footer">
-    <p>大物考点小测 · <span id="footerCount">30</span> 道精选小题 · 纯前端离线运行</p>
+    <p>大物考点小测 · 题库 <span id="footerTotal">200</span> 题 · 每次随机 <span id="footerQuizSize">30</span> 题 · 纯前端离线运行</p>
     <p>题目依据两份《大学物理》练习题中的考点改编，解析仅供学习参考。</p>
   </footer>
 
@@ -1708,15 +1730,22 @@ body.only-wrong .module-section.all-correct {
         <button id="closeInfoBtn" class="icon-btn" type="button" aria-label="关闭说明">×</button>
       </div>
       <div class="dialog-body">
-        <p id="dialogSummary">本练习共 <strong>30 题</strong>：15 道单项选择题 + 15 道填空题，覆盖五个模块。</p>
+        <p id="dialogSummary">题库共 <strong>200 题</strong>；每次随机抽取 15 道选择题 + 15 道填空题。</p>
         <div class="module-chips" id="dialogModuleChips"></div>
         <ul>
-          <li>选择题点击选项；填空题、计算题输入最终答案。</li>
+          <li>每次从 100 道选择题中抽 15 道、从 80 道填空中抽 15 道，组成 15 选择 + 15 填空。</li>
+          <li>选择题点击选项；填空题输入最终答案。</li>
           <li>右侧答题卡可跳转题目，颜色表示作答 / 判分状态。</li>
-          <li>提交后自动判分，逐题显示你的答案、正确答案和解析。</li>
-          <li>支持“只看错题”和“重新答题”。</li>
+          <li>答错或漏答题，下次抽选权重翻倍（最高 16 倍）；答对后权重逐步回落。</li>
+          <li>计算题保留在 200 题题库中，不计入 15 + 15 随机抽选。</li>
+          <li>提交后自动判分；支持“只看错题”和“再抽一套”。</li>
         </ul>
-        <p class="dialog-note">填空/计算判定兼容 ε₀/ε0、μ₀/mu0、√/sqrt 等常见写法；数值题允许合理误差，带单位的题目只需输入数值。</p>
+        <p class="dialog-note">填空题判定兼容 ε₀/ε0、μ₀/mu0、√/sqrt 等常见写法；数值题允许合理误差，带单位的题目只需输入数值。</p>
+        <p class="dialog-note">抽题权重会保存在当前浏览器中，刷新页面后仍会生效。</p>
+        <div class="weight-row">
+          <span id="weightSummary">错题加权：暂无记录</span>
+          <button class="secondary-btn" id="clearWeightsBtn" type="button">清空错题权重</button>
+        </div>
         <p class="dialog-note">题库与解析依据你提供的两份练习题中的考点整理，适合期末查漏补缺。</p>
       </div>
     </div>
@@ -5275,8 +5304,13 @@ window.QUIZ_QUESTIONS = [
 (function () {
   "use strict";
 
-  const QUESTIONS = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
+  const BANK = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
+  let QUESTIONS = [];
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const QUIZ_CHOICE_COUNT = 15;
+  const QUIZ_FILL_COUNT = 15;
+  const QUIZ_SIZE = QUIZ_CHOICE_COUNT + QUIZ_FILL_COUNT;
+  const WEIGHTS_KEY = "dawu-quiz-weights-v1";
   const MODULE_ORDER = ["静电场", "稳恒磁场", "电磁感应", "波动光学", "量子物理初步"];
   const MODULE_DESC = {
     "静电场": "场强 · 高斯定理 · 电势 · 导体",
@@ -5298,6 +5332,7 @@ window.QUIZ_QUESTIONS = [
     elapsed: 0,
     timerId: null
   };
+  let weights = loadWeights();
 
   const $ = (selector, root) => (root || document).querySelector(selector);
   const $$ = (selector, root) => Array.prototype.slice.call((root || document).querySelectorAll(selector));
@@ -5350,6 +5385,84 @@ window.QUIZ_QUESTIONS = [
     s = s.replace(/[×xX*]\s*10\s*\^?\s*([+-]?\d+)/g, "e$1");
     const match = s.match(/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/);
     return match ? Number(match[0]) : NaN;
+  }
+
+  function loadWeights() {
+    try {
+      const raw = window.localStorage.getItem(WEIGHTS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveWeights() {
+    try {
+      window.localStorage.setItem(WEIGHTS_KEY, JSON.stringify(weights));
+    } catch (error) {
+      /* file:// 或隐私模式下 localStorage 不可用时，权重仅在当前页面会话中生效 */
+    }
+  }
+
+  function getWeight(bankId) {
+    const value = Number(weights[bankId]);
+    return Number.isFinite(value) && value >= 1 ? value : 1;
+  }
+
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = list[i];
+      list[i] = list[j];
+      list[j] = temp;
+    }
+    return list;
+  }
+
+  /* 按权重不放回抽样：错题权重越高，下次被抽到的概率越大 */
+  function weightedSample(pool, count) {
+    const items = pool.slice();
+    const picked = [];
+    while (picked.length < count && items.length) {
+      let total = 0;
+      items.forEach(function (item) {
+        total += getWeight(item.id);
+      });
+      let threshold = Math.random() * total;
+      let index = 0;
+      for (; index < items.length - 1; index += 1) {
+        threshold -= getWeight(items[index].id);
+        if (threshold <= 0) break;
+      }
+      picked.push(items.splice(index, 1)[0]);
+    }
+    return picked;
+  }
+
+  function selectQuiz() {
+    const choicePool = BANK.filter(function (question) {
+      return question.type === "choice";
+    });
+    const fillPool = BANK.filter(function (question) {
+      return question.type === "fill";
+    });
+    const chosen = shuffle(weightedSample(choicePool, QUIZ_CHOICE_COUNT))
+      .concat(shuffle(weightedSample(fillPool, QUIZ_FILL_COUNT)));
+    return chosen.map(function (question, index) {
+      return Object.assign({}, question, { id: index + 1, bankId: question.id });
+    });
+  }
+
+  function updateWeightSummary() {
+    const summary = $("#weightSummary");
+    if (!summary) return;
+    const active = Object.keys(weights).filter(function (key) {
+      return getWeight(Number(key)) > 1.001;
+    }).length;
+    summary.textContent = active > 0
+      ? "错题加权：当前 " + active + " 道题权重高于 1"
+      : "错题加权：暂无记录";
   }
 
   function formatTime(ms) {
@@ -5479,26 +5592,30 @@ window.QUIZ_QUESTIONS = [
     if (!root) return;
     root.innerHTML = "";
 
-    MODULE_ORDER.forEach(function (module, moduleIndex) {
-      const moduleQuestions = QUESTIONS.filter(function (question) {
-        return question.module === module;
-      });
-      if (!moduleQuestions.length) return;
+    const sections = [
+      { type: "choice", title: "一、选择题", subtitle: "共 " + QUIZ_CHOICE_COUNT + " 题 · 单选题" },
+      { type: "fill", title: "二、填空题", subtitle: "共 " + QUIZ_FILL_COUNT + " 题 · 填写最终答案" }
+    ];
 
+    sections.forEach(function (sectionInfo, sectionIndex) {
+      const sectionQuestions = QUESTIONS.filter(function (question) {
+        return question.type === sectionInfo.type;
+      });
+      if (!sectionQuestions.length) return;
       const section = document.createElement("section");
       section.className = "module-section";
-      section.dataset.module = module;
+      section.dataset.sectionType = sectionInfo.type;
       section.innerHTML =
         '<div class="module-head">' +
-        '<div class="module-index">' + String(moduleIndex + 1).padStart(2, "0") + "</div>" +
+        '<div class="module-index">' + String(sectionIndex + 1).padStart(2, "0") + "</div>" +
         "<div>" +
-        "<h3>" + esc(module) + "</h3>" +
-        "<p>" + esc(MODULE_DESC[module] || "") + "</p>" +
+        "<h3>" + esc(sectionInfo.title) + "</h3>" +
+        "<p>" + esc(sectionInfo.subtitle) + "</p>" +
         "</div>" +
-        '<span class="module-count">' + moduleQuestions.length + " 题</span>" +
+        '<span class="module-count">' + sectionQuestions.length + " 题</span>" +
         "</div>";
 
-      moduleQuestions.forEach(function (question) {
+      sectionQuestions.forEach(function (question) {
         section.appendChild(createQuestionCard(question));
       });
       root.appendChild(section);
@@ -5524,48 +5641,41 @@ window.QUIZ_QUESTIONS = [
   }
 
   function updateStaticSummary() {
-    const total = QUESTIONS.length;
     const counts = {
-      choice: QUESTIONS.filter(function (q) { return q.type === "choice"; }).length,
-      fill: QUESTIONS.filter(function (q) { return q.type === "fill"; }).length,
-      calc: QUESTIONS.filter(function (q) { return q.type === "calc"; }).length
+      choice: BANK.filter(function (q) { return q.type === "choice"; }).length,
+      fill: BANK.filter(function (q) { return q.type === "fill"; }).length,
+      calc: BANK.filter(function (q) { return q.type === "calc"; }).length
     };
-    const typeCount = [counts.choice, counts.fill, counts.calc].filter(function (n) { return n > 0; }).length;
 
     const headerTotal = $("#headerTotal");
-    if (headerTotal) headerTotal.textContent = total + " 题";
+    if (headerTotal) headerTotal.textContent = "题库 " + BANK.length + " 题";
     const headerTypeSummary = $("#headerTypeSummary");
-    if (headerTypeSummary) {
-      headerTypeSummary.textContent = [
-        counts.choice ? counts.choice + " 选择" : "",
-        counts.fill ? counts.fill + " 填空" : "",
-        counts.calc ? counts.calc + " 计算" : ""
-      ].filter(Boolean).join(" · ");
-    }
+    if (headerTypeSummary) headerTypeSummary.textContent = "每次 " + QUIZ_CHOICE_COUNT + " 选择 + " + QUIZ_FILL_COUNT + " 填空";
     const heroLine = $("#heroLine");
-    if (heroLine) heroLine.textContent = total + " 道小题，一次查漏补缺。";
+    if (heroLine) heroLine.textContent = "每次 " + QUIZ_SIZE + " 题，错题自动加权。";
     const heroTotal = $("#heroTotal");
-    if (heroTotal) heroTotal.textContent = String(total);
+    if (heroTotal) heroTotal.textContent = String(QUIZ_SIZE);
     const heroTypeCount = $("#heroTypeCount");
-    if (heroTypeCount) heroTypeCount.textContent = String(typeCount);
-    const footerCount = $("#footerCount");
-    if (footerCount) footerCount.textContent = String(total);
+    if (heroTypeCount) heroTypeCount.textContent = "2";
+    const footerTotal = $("#footerTotal");
+    if (footerTotal) footerTotal.textContent = String(BANK.length);
+    const footerQuizSize = $("#footerQuizSize");
+    if (footerQuizSize) footerQuizSize.textContent = String(QUIZ_SIZE);
     const progress = $("#progress");
-    if (progress) progress.setAttribute("aria-valuemax", String(total));
+    if (progress) progress.setAttribute("aria-valuemax", String(QUIZ_SIZE));
 
     const summary = $("#dialogSummary");
     if (summary) {
-      const parts = [];
-      if (counts.choice) parts.push(counts.choice + " 道单项选择题");
-      if (counts.fill) parts.push(counts.fill + " 道填空题");
-      if (counts.calc) parts.push(counts.calc + " 道计算题");
-      summary.innerHTML = "本练习共 <strong>" + total + " 题</strong>：" + parts.join("、") + "，覆盖五个模块。";
+      summary.innerHTML =
+        "题库共 <strong>" + BANK.length + " 题</strong>：" +
+        counts.choice + " 道选择题、" + counts.fill + " 道填空题、" + counts.calc + " 道计算题；" +
+        "每次随机抽取 <strong>" + QUIZ_CHOICE_COUNT + " 道选择 + " + QUIZ_FILL_COUNT + " 道填空</strong>。";
     }
 
     const chips = $("#dialogModuleChips");
     if (chips) {
       chips.innerHTML = MODULE_ORDER.map(function (module) {
-        const count = QUESTIONS.filter(function (q) { return q.module === module; }).length;
+        const count = BANK.filter(function (q) { return q.module === module; }).length;
         return count ? "<span>" + esc(module) + " · " + count + " 题</span>" : "";
       }).join("");
     }
@@ -5574,11 +5684,14 @@ window.QUIZ_QUESTIONS = [
   function populateModuleJump() {
     const select = $("#moduleJump");
     if (!select) return;
-    const options = ['<option value="">快速跳转到模块…</option>'];
-    MODULE_ORDER.forEach(function (module) {
-      const count = QUESTIONS.filter(function (q) { return q.module === module; }).length;
+    const options = ['<option value="">快速跳转到题型…</option>'];
+    [
+      { type: "choice", label: "选择题" },
+      { type: "fill", label: "填空题" }
+    ].forEach(function (section) {
+      const count = QUESTIONS.filter(function (q) { return q.type === section.type; }).length;
       if (count) {
-        options.push('<option value="' + esc(module) + '">' + esc(module) + " · " + count + " 题</option>");
+        options.push('<option value="' + section.type + '">' + section.label + " · " + count + " 题</option>");
       }
     });
     select.innerHTML = options.join("");
@@ -5630,11 +5743,12 @@ window.QUIZ_QUESTIONS = [
       const text = bad > 0
         ? "答对 " + state.correctCount + " 题，错/漏 " + bad + " 题"
         : "全部答对，太棒了！";
+      const hintText = bad > 0 ? text + "；错题已加权" : text;
       if (hint) {
-        hint.textContent = text;
+        hint.textContent = hintText;
         hint.classList.toggle("is-warning", bad > 0);
       }
-      if (bottomHint) bottomHint.textContent = text;
+      if (bottomHint) bottomHint.textContent = hintText;
     } else {
       const answered = QUESTIONS.filter(isAnswered).length;
       if (countBadge) countBadge.textContent = answered + " / " + total;
@@ -5724,6 +5838,13 @@ window.QUIZ_QUESTIONS = [
       else if (answered) wrong += 1;
       else missed += 1;
 
+      const bankId = question.bankId !== undefined ? question.bankId : question.id;
+      const oldWeight = getWeight(bankId);
+      const newWeight = isCorrect
+        ? Math.max(1, oldWeight * 0.75)
+        : Math.min(16, oldWeight * 2);
+      weights[bankId] = Math.round(newWeight * 1000) / 1000;
+
       state.results[question.id] = {
         isCorrect: isCorrect,
         answered: answered,
@@ -5759,6 +5880,9 @@ window.QUIZ_QUESTIONS = [
       }
     });
 
+    saveWeights();
+    updateWeightSummary();
+
     state.correctCount = correct;
     state.wrongCount = wrong;
     state.missedCount = missed;
@@ -5781,6 +5905,8 @@ window.QUIZ_QUESTIONS = [
     if (resultTime) resultTime.textContent = formatTime(state.elapsed);
     const resultBanner = $("#resultBanner");
     if (resultBanner) resultBanner.hidden = false;
+    const weightResult = $("#weightResult");
+    if (weightResult) weightResult.hidden = !(wrong + missed > 0);
 
     const submitBtn = $("#submitBtn");
     if (submitBtn) {
@@ -5850,6 +5976,8 @@ window.QUIZ_QUESTIONS = [
 
     const resultBanner = $("#resultBanner");
     if (resultBanner) resultBanner.hidden = true;
+    const weightResult = $("#weightResult");
+    if (weightResult) weightResult.hidden = true;
     const submitBtn = $("#submitBtn");
     if (submitBtn) {
       submitBtn.disabled = false;
@@ -5876,9 +6004,11 @@ window.QUIZ_QUESTIONS = [
     const moduleJump = $("#moduleJump");
     if (moduleJump) moduleJump.value = "";
 
+    QUESTIONS = selectQuiz();
     renderQuestions();
     renderAnswerGrid();
     updateProgress();
+    updateWeightSummary();
     startTimer();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -5902,7 +6032,7 @@ window.QUIZ_QUESTIONS = [
       moduleJump.addEventListener("change", function () {
         if (!moduleJump.value) return;
         const target = $$(".module-section").find(function (section) {
-          return section.dataset.module === moduleJump.value;
+          return section.dataset.sectionType === moduleJump.value;
         });
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -5916,6 +6046,16 @@ window.QUIZ_QUESTIONS = [
       window.addEventListener("scroll", function () {
         backToTop.classList.toggle("is-visible", window.scrollY > 500);
       }, { passive: true });
+    }
+
+    const clearWeightsBtn = $("#clearWeightsBtn");
+    if (clearWeightsBtn) {
+      clearWeightsBtn.addEventListener("click", function () {
+        if (!window.confirm("确定清空所有错题加权记录吗？")) return;
+        weights = {};
+        saveWeights();
+        updateWeightSummary();
+      });
     }
 
     const infoDialog = $("#infoDialog");
@@ -5944,7 +6084,7 @@ window.QUIZ_QUESTIONS = [
   }
 
   function init() {
-    if (!QUESTIONS.length) {
+    if (!BANK.length) {
       const root = $("#questionsRoot");
       if (root) {
         root.innerHTML = '<div class="question-card"><p class="q-prompt">题库加载失败：请确认 questions.js 与 index.html 在同一目录。</p></div>';
@@ -5953,10 +6093,12 @@ window.QUIZ_QUESTIONS = [
     }
     updateStaticSummary();
     bindStaticEvents();
+    QUESTIONS = selectQuiz();
     populateModuleJump();
     renderQuestions();
     renderAnswerGrid();
     updateProgress();
+    updateWeightSummary();
     startTimer();
   }
 
