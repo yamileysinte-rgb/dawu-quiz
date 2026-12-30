@@ -1741,7 +1741,7 @@ body.only-wrong .module-section.all-correct {
           <li>没答完也可以随时点“换一套题”重新抽题；提交后支持“只看错题”和“再抽一套”。</li>
         </ul>
         <p class="dialog-note">填空题判定兼容 ε₀/ε0、μ₀/mu0、√/sqrt 等常见写法；数值题允许合理误差，带单位的题目只需输入数值。</p>
-        <p class="dialog-note">抽题权重会保存在当前浏览器中，刷新页面后仍会生效。</p>
+        <p class="dialog-note">权重只在当前页面会话中有效：刷新或重新打开网址会自动重置，每个标签页/访问端各自独立。</p>
         <div class="weight-row">
           <span id="weightSummary">错题加权：暂无记录</span>
           <button class="secondary-btn" id="clearWeightsBtn" type="button">清空错题权重</button>
@@ -5310,7 +5310,6 @@ window.QUIZ_QUESTIONS = [
   const QUIZ_CHOICE_COUNT = 15;
   const QUIZ_FILL_COUNT = 15;
   const QUIZ_SIZE = QUIZ_CHOICE_COUNT + QUIZ_FILL_COUNT;
-  const WEIGHTS_KEY = "dawu-quiz-weights-v1";
   const MODULE_ORDER = ["静电场", "稳恒磁场", "电磁感应", "波动光学", "量子物理初步"];
   const MODULE_DESC = {
     "静电场": "场强 · 高斯定理 · 电势 · 导体",
@@ -5332,7 +5331,7 @@ window.QUIZ_QUESTIONS = [
     elapsed: 0,
     timerId: null
   };
-  let weights = loadWeights();
+  let weights = {};
 
   const $ = (selector, root) => (root || document).querySelector(selector);
   const $$ = (selector, root) => Array.prototype.slice.call((root || document).querySelectorAll(selector));
@@ -5385,24 +5384,6 @@ window.QUIZ_QUESTIONS = [
     s = s.replace(/[×xX*]\s*10\s*\^?\s*([+-]?\d+)/g, "e$1");
     const match = s.match(/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/);
     return match ? Number(match[0]) : NaN;
-  }
-
-  function loadWeights() {
-    try {
-      const raw = window.localStorage.getItem(WEIGHTS_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (error) {
-      return {};
-    }
-  }
-
-  function saveWeights() {
-    try {
-      window.localStorage.setItem(WEIGHTS_KEY, JSON.stringify(weights));
-    } catch (error) {
-      /* file:// 或隐私模式下 localStorage 不可用时，权重仅在当前页面会话中生效 */
-    }
   }
 
   function getWeight(bankId) {
@@ -5461,8 +5442,8 @@ window.QUIZ_QUESTIONS = [
       return getWeight(Number(key)) > 1.001;
     }).length;
     summary.textContent = active > 0
-      ? "错题加权：当前 " + active + " 道题权重高于 1"
-      : "错题加权：暂无记录";
+      ? "错题加权：当前 " + active + " 道题权重高于 1（仅本次访问）"
+      : "错题加权：暂无记录（本次访问）";
   }
 
   function formatTime(ms) {
@@ -5880,7 +5861,6 @@ window.QUIZ_QUESTIONS = [
       }
     });
 
-    saveWeights();
     updateWeightSummary();
 
     state.correctCount = correct;
@@ -6059,7 +6039,6 @@ window.QUIZ_QUESTIONS = [
       clearWeightsBtn.addEventListener("click", function () {
         if (!window.confirm("确定清空所有错题加权记录吗？")) return;
         weights = {};
-        saveWeights();
         updateWeightSummary();
       });
     }
