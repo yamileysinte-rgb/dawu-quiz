@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="大学物理考点小测：30 道选择/填空题，提交后自动判分并显示答案与解析。">
+  <title>大物考点小测｜电磁学 · 波动光学 · 量子初步</title>
+  <style>
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --brand: #4f46e5;
+  --brand-2: #7c3aed;
+  --brand-deep: #4338ca;
+  --brand-soft: #eef2ff;
+  --green: #10b981;
+  --green-deep: #047857;
+  --green-soft: #ecfdf5;
+  --red: #ef4444;
+  --red-deep: #b91c1c;
+  --red-soft: #fef2f2;
+  --amber: #f59e0b;
+  --amber-deep: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 36px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 24px 60px rgba(30, 58, 138, 0.2);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", "Microsoft YaHei", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 6%, rgba(99, 102, 241, 0.14), transparent 28%),
+    radial-gradient(circle at 92% 18%, rgba(139, 92, 246, 0.11), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06), transparent 32%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 62%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 62%);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.42);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 22px 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.75);
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.ghost-btn {
+  appearance: none;
+  border: 1px solid #dbe2ef;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ghost-btn:hover {
+  border-color: #a5b4fc;
+  color: var(--brand-deep);
+  background: #fff;
+}
+
+/* ---------- layout ---------- */
+.layout {
+  max-width: 1240px;
+  margin: 18px auto 0;
+  padding: 0 24px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 24px;
+  align-items: start;
+}
+
+.content {
+  min-width: 0;
+}
+
+/* ---------- hero ---------- */
+.hero-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+  padding: 38px 40px;
+  border-radius: var(--radius-xl);
+  color: #fff;
+  background: linear-gradient(135deg, #0b1533 0%, #1e3a8a 56%, #6d28d9 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 78% 16%, rgba(167, 139, 250, 0.42), transparent 34%),
+    radial-gradient(circle at 8% 92%, rgba(56, 189, 248, 0.18), transparent 30%);
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -100px;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 42px rgba(255, 255, 255, 0.045),
+    0 0 0 84px rgba(255, 255, 255, 0.03);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow.light {
+  color: #c7d2fe;
+}
+
+.hero-card h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-card h2 span {
+  color: #c7d2fe;
+  font-weight: 700;
+}
+
+.hero-card p {
+  margin: 0;
+  max-width: 570px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.hero-tags span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+}
+
+.hero-stat {
+  min-width: 82px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.hero-stat strong {
+  display: block;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.hero-stat span {
+  display: block;
+  margin-top: 7px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- result banner ---------- */
+.result-banner {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 26px 28px;
+  border-radius: 24px;
+  border: 1px solid #ddd6fe;
+  background: linear-gradient(135deg, #ffffff, #f5f3ff);
+  box-shadow: 0 16px 44px rgba(79, 70, 229, 0.1);
+  animation: reveal 0.4s ease both;
+  scroll-margin-top: 24px;
+}
+
+.score-ring {
+  position: relative;
+  flex-shrink: 0;
+  width: 118px;
+  height: 118px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#6d28d9 calc(var(--score) * 1%), #ebe7ff 0);
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #ede9fe;
+}
+
+.score-ring-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  line-height: 1;
+}
+
+.score-ring-inner strong {
+  display: block;
+  color: #4c1d95;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.score-ring-inner span {
+  display: block;
+  margin-top: 5px;
+  color: #7c3aed;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.result-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-copy h2 {
+  margin: 2px 0 4px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.result-sub {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0 16px;
+  color: #475569;
+  font-size: 12.5px;
+}
+
+.result-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.dot.green { background: var(--green); }
+.dot.red { background: var(--red); }
+.dot.amber { background: var(--amber); }
+.dot.gray { background: var(--muted-2); }
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- buttons ---------- */
+.primary-btn,
+.secondary-btn {
+  appearance: none;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.primary-btn {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.28);
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(79, 70, 229, 0.34);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.secondary-btn {
+  border: 1px solid #dbe2ef;
+  color: #334155;
+  background: #fff;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  border-color: #a5b4fc;
+  color: var(--brand-deep);
+  background: #f8faff;
+}
+
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wide {
+  width: 100%;
+}
+
+/* ---------- questions ---------- */
+.questions-root {
+  margin-top: 4px;
+}
+
+.module-section {
+  margin-top: 30px;
+}
+
+.module-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.module-index {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid #e0e7ff;
+  background: linear-gradient(135deg, #eef2ff, #ede9fe);
+  color: var(--brand-deep);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.module-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.module-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.module-count {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: #6366f1;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.question-card {
+  scroll-margin-top: 24px;
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.question-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.question-card.is-correct {
+  border-color: #86efac;
+  background: linear-gradient(180deg, #ffffff, #f7fefb);
+}
+
+.question-card.is-wrong {
+  border-color: #fca5a5;
+  background: linear-gradient(180deg, #ffffff, #fffafa);
+}
+
+.question-card.is-missed {
+  border-color: #fcd34d;
+  background: linear-gradient(180deg, #ffffff, #fffdf5);
+}
+
+.question-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.q-number {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tag-type {
+  border-color: #e0e7ff;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+.tag-module {
+  border-color: var(--line);
+  background: #f8fafc;
+  color: var(--muted);
+}
+
+.q-status {
+  margin-left: auto;
+  color: var(--muted-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.question-card.is-correct .q-status { color: var(--green-deep); }
+.question-card.is-wrong .q-status { color: var(--red-deep); }
+.question-card.is-missed .q-status { color: var(--amber-deep); }
+
+.q-prompt {
+  margin: 0;
+  color: #1e293b;
+  font-size: 15.5px;
+  line-height: 1.85;
+  font-weight: 600;
+}
+
+/* ---------- choice options ---------- */
+.options {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.option-text {
+  padding-top: 1px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.option:hover {
+  border-color: #a5b4fc;
+  background: #f8faff;
+  transform: translateY(-1px);
+}
+
+.option.is-selected {
+  border-color: #6366f1;
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.option.is-selected .option-letter {
+  background: var(--brand);
+  color: #fff;
+}
+
+.option input:focus-visible ~ .option-letter {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+  outline-offset: 2px;
+}
+
+.question-card.is-submitted .option {
+  cursor: default;
+  transform: none;
+}
+
+.question-card.is-submitted .option:not(.is-correct):not(.is-wrong) {
+  opacity: 0.68;
+}
+
+.question-card.is-submitted .option.is-correct {
+  border-color: #34d399;
+  background: var(--green-soft);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.08);
+}
+
+.option.is-correct .option-letter {
+  background: var(--green);
+  color: #fff;
+}
+
+.option.is-correct::after {
+  content: "✓";
+  margin-left: auto;
+  align-self: center;
+  color: #059669;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.option.is-wrong {
+  border-color: #f87171;
+  background: var(--red-soft);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+.option.is-wrong .option-letter {
+  background: var(--red);
+  color: #fff;
+}
+
+.option.is-wrong::after {
+  content: "✕";
+  margin-left: auto;
+  align-self: center;
+  color: #dc2626;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* ---------- fill ---------- */
+.fill-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  max-width: 580px;
+  margin-top: 16px;
+}
+
+.fill-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-math);
+  font-size: 16px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.fill-input::placeholder {
+  color: var(--muted-2);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+}
+
+.fill-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.fill-input:disabled {
+  opacity: 1;
+  color: #334155;
+  background: #f8fafc;
+}
+
+.fill-unit {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.fill-row.is-correct .fill-input {
+  border-color: #34d399;
+  background: var(--green-soft);
+}
+
+.fill-row.is-wrong .fill-input {
+  border-color: #f87171;
+  background: var(--red-soft);
+}
+
+.fill-row.is-missed .fill-input {
+  border-color: #fbbf24;
+  background: var(--amber-soft);
+}
+
+/* ---------- feedback ---------- */
+.feedback {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f8fafc;
+  animation: reveal 0.35s ease both;
+}
+
+.feedback.is-correct {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.feedback.is-wrong {
+  border-color: #fecaca;
+  background: var(--red-soft);
+}
+
+.feedback.is-missed {
+  border-color: #fde68a;
+  background: var(--amber-soft);
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.feedback-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.feedback.is-correct .feedback-icon { background: var(--green); }
+.feedback.is-wrong .feedback-icon { background: var(--red); }
+.feedback.is-missed .feedback-icon { background: var(--amber); }
+
+.feedback-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.feedback.is-correct .feedback-title { color: var(--green-deep); }
+.feedback.is-wrong .feedback-title { color: var(--red-deep); }
+.feedback.is-missed .feedback-title { color: var(--amber-deep); }
+
+.answer-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.answer-item {
+  padding: 10px 12px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.answer-item span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.answer-item strong {
+  display: block;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.answer-item.correct strong {
+  color: var(--green-deep);
+}
+
+.explanation {
+  padding-top: 12px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.45);
+}
+
+.explanation-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.explanation p {
+  margin: 0;
+  color: #475569;
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  position: relative;
+}
+
+.sidebar-card {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(16px);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sidebar-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.count-badge {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border: 1px solid #e0e7ff;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.progress {
+  height: 8px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8edf7;
+}
+
+#progressBar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), #8b5cf6);
+  transition: width 0.3s ease;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.answer-cell {
+  appearance: none;
+  position: relative;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.answer-cell:hover {
+  border-color: #a5b4fc;
+  color: var(--brand-deep);
+  transform: translateY(-1px);
+}
+
+.answer-cell.is-answered {
+  border-color: #a5b4fc;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+.answer-cell.is-correct {
+  border-color: #6ee7b7;
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.answer-cell.is-wrong {
+  border-color: #fca5a5;
+  background: var(--red-soft);
+  color: var(--red-deep);
+}
+
+.answer-cell.is-missed {
+  border-color: #fcd34d;
+  background: var(--amber-soft);
+  color: var(--amber-deep);
+}
+
+.answer-cell.is-correct::after,
+.answer-cell.is-wrong::after,
+.answer-cell.is-missed::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.answer-cell.is-correct::after { background: var(--green); }
+.answer-cell.is-wrong::after { background: var(--red); }
+.answer-cell.is-missed::after { background: var(--amber); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 11px;
+  margin: 14px 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.legend-dot.default { border-color: var(--line); }
+.legend-dot.answered { border-color: #a5b4fc; background: var(--brand-soft); }
+.legend-dot.correct { border-color: #6ee7b7; background: var(--green-soft); }
+.legend-dot.wrong { border-color: #fca5a5; background: var(--red-soft); }
+.legend-dot.missed { border-color: #fcd34d; background: var(--amber-soft); }
+
+.sidebar-hint {
+  margin: 0 0 10px;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+.sidebar-hint.is-warning {
+  color: var(--amber-deep);
+  font-weight: 700;
+}
+
+.sidebar-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sidebar-actions .secondary-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 10px;
+  font-size: 12.5px;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.timer-row strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.tip-card {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #fde68a;
+  border-radius: 18px;
+  background: rgba(255, 251, 235, 0.85);
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tip-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.tip-card p {
+  margin: 0;
+}
+
+/* ---------- bottom panel (mobile) ---------- */
+.bottom-panel {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.bottom-panel p {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bottom-panel span {
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  color: var(--muted-2);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- dialog ---------- */
+.info-dialog {
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.25);
+}
+
+.info-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-inner {
+  padding: 26px 28px;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.dialog-head h3 {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.icon-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background: #f8fafc;
+}
+
+.dialog-body p {
+  margin: 0 0 12px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dialog-body ul {
+  margin: 0 0 12px;
+  padding-left: 19px;
+  color: #475569;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.dialog-body li::marker {
+  color: #6366f1;
+}
+
+.module-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.module-chips span {
+  padding: 5px 10px;
+  border: 1px solid #e0e7ff;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dialog-note {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--muted-2) !important;
+  font-size: 12px !important;
+}
+
+.noscript {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  padding: 14px 18px;
+  border: 1px solid #fca5a5;
+  border-radius: 16px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- only wrong filter ---------- */
+body.only-wrong .question-card.is-correct {
+  display: none;
+}
+
+body.only-wrong .module-section.all-correct {
+  display: none;
+}
+
+/* ---------- animations ---------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding-top: 8px;
+  }
+
+  .sidebar {
+    order: -1;
+  }
+
+  .sidebar-card {
+    position: static;
+    max-height: none;
+  }
+
+  .tip-card {
+    display: none;
+  }
+
+  .bottom-panel {
+    display: flex;
+  }
+
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    justify-content: flex-start;
+  }
+
+  .hero-stat {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 16px 16px 4px;
+  }
+
+  .header-chip {
+    display: none;
+  }
+
+  .layout {
+    padding: 0 16px 28px;
+  }
+
+  .hero-card {
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  .hero-card h2 {
+    font-size: 30px;
+  }
+
+  .hero-stats {
+    gap: 8px;
+  }
+
+  .hero-stat {
+    padding: 12px 8px;
+  }
+
+  .hero-stat strong {
+    font-size: 22px;
+  }
+
+  .question-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .answer-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .result-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 20px;
+  }
+
+  .score-ring {
+    width: 96px;
+    height: 96px;
+  }
+
+  .score-ring-inner strong {
+    font-size: 28px;
+  }
+
+  .answer-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .module-head {
+    flex-wrap: wrap;
+  }
+
+  .module-count {
+    margin-left: 0;
+  }
+
+  .bottom-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bottom-panel .primary-btn {
+    width: 100%;
+  }
+
+  .fill-row {
+    max-width: none;
+  }
+
+  .dialog-inner {
+    padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true">Φ</span>
+      <span class="brand-text">
+        <span class="eyebrow">UNIVERSITY PHYSICS</span>
+        <span class="brand-name">大物考点小测</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <span class="header-chip">30 题</span>
+      <span class="header-chip">15 选择 · 15 填空</span>
+      <button class="ghost-btn" id="infoBtn" type="button">答题说明</button>
+    </div>
+  </header>
+
+  <main class="layout" id="top">
+    <section class="content">
+      <section class="hero-card" aria-label="练习介绍">
+        <div class="hero-copy">
+          <p class="eyebrow light">QUIZ · 电磁学 / 波动光学 / 量子初步</p>
+          <h2>把考点变成手感。<br><span>30 道小题，一次查漏补缺。</span></h2>
+          <p>覆盖静电场、稳恒磁场、电磁感应、波动光学与量子物理初步。提交后逐题判分，并显示正确答案与解析。</p>
+          <div class="hero-tags" aria-hidden="true">
+            <span># 高斯定理</span>
+            <span># 安培环路</span>
+            <span># 光栅衍射</span>
+            <span># 光电效应</span>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="题库信息">
+          <div class="hero-stat"><strong>30</strong><span>道题</span></div>
+          <div class="hero-stat"><strong>2</strong><span>题型</span></div>
+          <div class="hero-stat"><strong>5</strong><span>模块</span></div>
+        </div>
+      </section>
+
+      <section id="resultBanner" class="result-banner" hidden aria-live="polite">
+        <div class="score-ring" id="scoreRing" style="--score: 0">
+          <div class="score-ring-inner">
+            <strong id="scoreValue">0</strong>
+            <span>分</span>
+          </div>
+        </div>
+        <div class="result-copy">
+          <p class="eyebrow">QUIZ COMPLETE</p>
+          <h2>本次答题完成</h2>
+          <p class="result-sub" id="resultSummary">答对 0 题 / 共 30 题</p>
+          <div class="result-meta">
+            <span><i class="dot green"></i>正确 <strong id="resultCorrect">0</strong></span>
+            <span><i class="dot red"></i>错误 <strong id="resultWrong">0</strong></span>
+            <span><i class="dot amber"></i>漏答 <strong id="resultMissed">0</strong></span>
+            <span><i class="dot gray"></i>用时 <strong id="resultTime">00:00</strong></span>
+          </div>
+          <div class="result-actions">
+            <button class="primary-btn" id="resultRedoBtn" type="button">重新答题</button>
+            <button class="secondary-btn" id="resultWrongBtn" type="button">只看错题</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="questionsRoot" class="questions-root"></div>
+
+      <div class="bottom-panel" id="bottomPanel">
+        <div>
+          <p>全部作答后提交，系统会自动判分</p>
+          <span id="bottomHint">还有 30 题未作答</span>
+        </div>
+        <button id="bottomSubmitBtn" class="primary-btn" type="button">提交答案</button>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="答题卡与提交">
+      <div class="sidebar-card">
+        <div class="sidebar-head">
+          <div>
+            <p class="eyebrow">ANSWER SHEET</p>
+            <h3>答题卡</h3>
+          </div>
+          <span id="answeredCount" class="count-badge">0 / 30</span>
+        </div>
+        <div class="progress" id="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+          <span id="progressBar"></span>
+        </div>
+        <div id="answerGrid" class="answer-grid" aria-label="题号导航"></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="legend-dot default"></i>未答</span>
+          <span><i class="legend-dot answered"></i>已答</span>
+          <span><i class="legend-dot correct"></i>正确</span>
+          <span><i class="legend-dot wrong"></i>错误</span>
+          <span><i class="legend-dot missed"></i>漏答</span>
+        </div>
+        <p class="sidebar-hint" id="unansweredHint">还有 30 题未作答</p>
+        <button id="submitBtn" class="primary-btn wide" type="button">提交答案</button>
+        <div class="sidebar-actions">
+          <button id="redoBtn" class="secondary-btn" type="button" hidden>重新答题</button>
+          <button id="wrongOnlyBtn" class="secondary-btn" type="button" hidden>只看错题</button>
+        </div>
+        <div class="timer-row">
+          <span>用时</span>
+          <strong id="timer">00:00</strong>
+        </div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon" aria-hidden="true">✦</span>
+        <p><strong>小提示</strong><br>填空题支持常见写法：ε0/ε₀、mu0/μ0、sqrt/√；带单位的题目直接输入数值即可。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>大物考点小测 · 30 道精选小题 · 纯前端离线运行</p>
+    <p>题目依据两份《大学物理》练习题中的考点改编，解析仅供学习参考。</p>
+  </footer>
+
+  <dialog id="infoDialog" class="info-dialog">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">HOW TO USE</p>
+          <h3>答题说明</h3>
+        </div>
+        <button id="closeInfoBtn" class="icon-btn" type="button" aria-label="关闭说明">×</button>
+      </div>
+      <div class="dialog-body">
+        <p>本练习共 <strong>30 题</strong>：15 道单项选择题 + 15 道填空题，覆盖五个模块。</p>
+        <div class="module-chips">
+          <span>静电场 · 6 题</span>
+          <span>稳恒磁场 · 5 题</span>
+          <span>电磁感应 · 6 题</span>
+          <span>波动光学 · 9 题</span>
+          <span>量子物理初步 · 4 题</span>
+        </div>
+        <ul>
+          <li>选择题点击选项；填空题输入核心表达式或数值。</li>
+          <li>右侧答题卡可跳转题目，颜色表示作答 / 判分状态。</li>
+          <li>提交后自动判分，逐题显示你的答案、正确答案和解析。</li>
+          <li>支持“只看错题”和“重新答题”。</li>
+        </ul>
+        <p class="dialog-note">填空判定兼容 ε₀/ε0、μ₀/mu0、√/sqrt 等常见写法；带单位的题目只需输入数值。</p>
+        <p class="dialog-note">题库与解析依据你提供的两份练习题中的考点整理，适合期末查漏补缺。</p>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">这个答题程序需要启用 JavaScript 才能运行，请在浏览器设置中启用后刷新页面。</div>
+  </noscript>
+
+  <script>
+/* 大学物理考点小测题库
+ * 共 30 题：15 道选择题 + 15 道填空题
+ * 覆盖：静电场、稳恒磁场、电磁感应、波动光学、量子物理初步
+ */
+window.QUIZ_QUESTIONS = [
+  // ==================== 静电场 ====================
+  {
+    id: 1,
+    module: "静电场",
+    type: "choice",
+    prompt: "关于电场强度，下列说法正确的是：",
+    options: [
+      "场强方向与放在该点的负电荷所受电场力方向相同",
+      "场强由 E = F/q 定义，其中 q 可正可负",
+      "点电荷在以自身为中心的球面上产生的场强处处相同",
+      "某点如果不放试验电荷，该点场强就为零"
+    ],
+    answer: 1,
+    explanation: "电场强度 E = F/q 是矢量，q 为试验电荷，可正可负；场强方向规定为正电荷受力方向，负电荷受力方向相反。点电荷的球面上场强大小相等、方向不同。场强由场源电荷和位置决定，与是否放入试验电荷无关，因此 B 正确。"
+  },
+  {
+    id: 2,
+    module: "静电场",
+    type: "choice",
+    prompt: "点电荷 q 位于立方体的一个顶点 A，则通过不包含 A 的某个侧面（如 abcd）的电场强度通量为：",
+    options: [
+      "q/ε₀",
+      "q/(6ε₀)",
+      "q/(24ε₀)",
+      "q/(48ε₀)"
+    ],
+    answer: 2,
+    explanation: "把立方体补成以 A 为中心的 8 个相同立方体，每个立方体分得 q/(8ε₀) 的通量。点电荷所在顶点的三个面通量为 0，与之相对的三个面均分，因此每个面为 q/(24ε₀)。"
+  },
+  {
+    id: 3,
+    module: "静电场",
+    type: "choice",
+    prompt: "金属球壳内、外半径分别为 R₁、R₂，球壳带电 Q，球心处有电荷 q。静电平衡后，球壳内表面的电荷面密度为：",
+    options: [
+      "0",
+      "q/(4πR₁²)",
+      "−q/(4πR₁²)",
+      "(Q+q)/(4πR₂²)"
+    ],
+    answer: 2,
+    explanation: "静电平衡时导体内 E = 0。取壳内的高斯面，包围球心电荷 q，因此内表面感应出 −q；由球对称性，σ内 = −q/(4πR₁²)。外表面电荷为 Q+q。"
+  },
+  {
+    id: 4,
+    module: "静电场",
+    type: "fill",
+    prompt: "半径为 R、电荷体密度为 ρ 的均匀带电球体，球内距球心 r 处的电场强度大小 E = ______（用 ρ、r、ε₀ 表示）。",
+    answerText: "ρr/(3ε₀)",
+    accepted: [
+      "ρr/(3ε0)",
+      "ρr/(3ε_0)",
+      "ρr/3ε0",
+      "rho r/(3 epsilon0)",
+      "rho*r/(3*epsilon0)"
+    ],
+    placeholder: "例如：ρr/(3ε0)",
+    unit: "",
+    explanation: "取半径为 r 的同心球面为高斯面，包围电荷 q内 = ρ·(4/3)πr³。由高斯定理 E·4πr² = q内/ε₀，得 E = ρr/(3ε₀)。"
+  },
+  {
+    id: 5,
+    module: "静电场",
+    type: "fill",
+    prompt: "均匀带电球层内半径 R₁、外半径 R₂、电荷体密度 ρ。取无穷远处电势为零，则空腔内任一点的电势 U = ______。",
+    answerText: "ρ(R₂²−R₁²)/(2ε₀)",
+    accepted: [
+      "ρ(R2²−R1²)/(2ε0)",
+      "ρ(R2^2-R1^2)/(2ε0)",
+      "ρ/(2ε0)(R2²−R1²)",
+      "rho(R2^2-R1^2)/(2epsilon0)"
+    ],
+    placeholder: "例如：ρ(R2²−R1²)/(2ε0)",
+    unit: "",
+    explanation: "空腔内 E = 0，所以空腔是等势区。球心电势 U = ∫ dq/(4πε₀r) = ∫(R₁→R₂) ρ·4πr²dr/(4πε₀r) = ρ(R₂²−R₁²)/(2ε₀)。因此空腔内任一点电势相同。"
+  },
+  {
+    id: 6,
+    module: "静电场",
+    type: "fill",
+    prompt: "点电荷 +q 固定，P 点距它 a，M 点距它 2a。若取 P 点电势为零，则 M 点电势 U_M = ______。",
+    answerText: "−q/(8πε₀a)",
+    accepted: [
+      "−q/(8πε0a)",
+      "-q/(8πε0a)",
+      "-q/8πε0a",
+      "-q/(8pi epsilon0 a)",
+      "−q/(8π ε0 a)"
+    ],
+    placeholder: "例如：−q/(8πε0a)",
+    unit: "",
+    explanation: "取无穷远为零时 U = kq/r。令 P 点为零，则 U_M − U_P = kq(1/(2a) − 1/a) = −kq/(2a)。所以 U_M = −q/(8πε₀a)。"
+  },
+
+  // ==================== 稳恒磁场 ====================
+  {
+    id: 7,
+    module: "稳恒磁场",
+    type: "choice",
+    prompt: "关于稳恒磁场，下列说法正确的是：",
+    options: [
+      "磁场是有源场，存在磁单极子",
+      "稳恒磁场是保守力场，环路积分恒为零",
+      "磁感线是闭合曲线，磁场是无源场",
+      "通过任意闭合曲面的磁通量可以不为零"
+    ],
+    answer: 2,
+    explanation: "磁场高斯定理 ∮B·dS = 0，说明磁场无源；安培环路定理 ∮B·dl = μ₀ΣI内，一般不为零，所以稳恒磁场不是保守力场。磁感线闭合、无始无终。"
+  },
+  {
+    id: 8,
+    module: "稳恒磁场",
+    type: "choice",
+    prompt: "匀强磁场 B 中有一半径为 r 的半球面，底面法线 n 与 B 的夹角为 α（α 为锐角）。通过该半球面的磁通量大小为：",
+    options: [
+      "πr²B",
+      "2πr²B",
+      "πr²B sinα",
+      "πr²B cosα"
+    ],
+    answer: 3,
+    explanation: "磁感线连续，穿过半球面的磁通量等于穿过其底面圆面的磁通量大小。底面法线与 B 夹角为 α，投影面积为 πr²cosα，所以 Φ = πr²B cosα。"
+  },
+  {
+    id: 9,
+    module: "稳恒磁场",
+    type: "choice",
+    prompt: "半径为 R 的无限长直圆柱形导体，电流 I 沿轴向均匀分布在横截面上。导线内部距轴线 r 处（r < R）的磁感应强度大小为：",
+    options: [
+      "μ₀I/(2πr)",
+      "μ₀Ir/(2πR²)",
+      "μ₀I/(2πR)",
+      "0"
+    ],
+    answer: 1,
+    explanation: "取半径为 r 的同心圆为安培环路，包围电流 I内 = I·r²/R²。由 ∮B·dl = μ₀I内，得 B·2πr = μ₀I r²/R²，所以 B = μ₀Ir/(2πR²)。"
+  },
+  {
+    id: 10,
+    module: "稳恒磁场",
+    type: "fill",
+    prompt: "无限长直导线通有电流 I。在导线所在平面内放置一个长 a、宽 b 的矩形线框，长边与导线平行，且近边到导线距离为 b。线框内磁通量 Φ = ______。",
+    answerText: "μ₀Ia ln2/(2π)",
+    accepted: [
+      "μ0Ia ln2/(2π)",
+      "μ0Ia/(2π) ln2",
+      "mu0 I a ln2/(2pi)",
+      "μ0Ia*ln2/(2π)"
+    ],
+    placeholder: "例如：μ0Ia ln2/(2π)",
+    unit: "",
+    explanation: "距导线 x 处 B = μ₀I/(2πx)。对线框积分：Φ = ∫(b→2b) B·a dx = μ₀Ia/(2π) ∫(b→2b) dx/x = μ₀Ia ln2/(2π)。注意远边距离为 b+b = 2b。"
+  },
+  {
+    id: 11,
+    module: "稳恒磁场",
+    type: "fill",
+    prompt: "边长为 a 的正方形线圈通有电流 I，置于匀强磁场 B 中，线圈平面与磁场方向平行。该线圈的磁矩大小 m = ______。",
+    answerText: "Ia²",
+    accepted: [
+      "Ia²",
+      "Ia^2",
+      "I a^2",
+      "Ia2",
+      "I*a^2"
+    ],
+    placeholder: "例如：Ia²",
+    unit: "",
+    explanation: "平面载流线圈的磁矩 m = NIS，N = 1，S = a²，所以 m = Ia²。此时磁矩方向垂直于线圈平面，与 B 垂直，磁力矩大小 M = mB = Ia²B。"
+  },
+
+  // ==================== 电磁感应 ====================
+  {
+    id: 12,
+    module: "电磁感应",
+    type: "choice",
+    prompt: "在感应电场中，电磁感应定律可写成 ∮E_k·dl = −dΦ/dt。该式表明：",
+    options: [
+      "闭合路径上 E_k 处处相等",
+      "感应电场是保守力场",
+      "感应电场中不能像静电场那样引入电势",
+      "感应电场由静止电荷激发"
+    ],
+    answer: 2,
+    explanation: "感应电场是变化的磁场激发的涡旋电场，环流一般不为零，是非保守场，因此不能像静电场那样引入电势。"
+  },
+  {
+    id: 13,
+    module: "电磁感应",
+    type: "choice",
+    prompt: "尺寸相同的铁环和铜环，所包围面积中的磁通量以相同变化率变化。若不计自感，则：",
+    options: [
+      "感应电动势不同，感应电流相同",
+      "感应电动势相同，感应电流相同",
+      "感应电动势不同，感应电流不同",
+      "感应电动势相同，感应电流不同"
+    ],
+    answer: 3,
+    explanation: "由法拉第定律 ε = −dΦ/dt，两环的磁通变化率相同，感应电动势相同；但铁环和铜环电阻不同，I = ε/R，所以感应电流不同。"
+  },
+  {
+    id: 14,
+    module: "电磁感应",
+    type: "choice",
+    prompt: "矩形线框边长分别为 a、b，在匀强磁场 B 中绕轴以角速度 ω 匀速转动。t = 0 时线框法线与 B 平行，则任一时刻感应电动势大小为：",
+    options: [
+      "ωabB",
+      "ωabB|sinωt|",
+      "ωabB|cosωt|",
+      "2ωabB|cosωt|"
+    ],
+    answer: 1,
+    explanation: "穿过线框的磁通 Φ = abB cosωt。由 ε = −dΦ/dt = ωabB sinωt，取绝对值得 ε = ωabB|sinωt|。"
+  },
+  {
+    id: 15,
+    module: "电磁感应",
+    type: "fill",
+    prompt: "长直导线通有电流 I，旁边有一根长为 l 的金属棒垂直导线放置，A 端到导线距离为 a。金属棒以速度 v 平行导线运动（方向与导线平行），棒中动生电动势大小 ε = ______。",
+    answerText: "μ₀Iv/(2π)·ln((a+l)/a)",
+    accepted: [
+      "μ0Iv/(2π) ln((a+l)/a)",
+      "μ0Iv/(2π)ln((a+l)/a)",
+      "μ0Iv ln((a+l)/a)/(2π)",
+      "μ0Iv/(2π) ln(1+l/a)",
+      "μ0Iv/(2π)ln((l+a)/a)",
+      "mu0 I v/(2pi) ln((a+l)/a)"
+    ],
+    placeholder: "例如：μ0Iv/(2π)·ln((a+l)/a)",
+    unit: "",
+    explanation: "距导线 x 处 B = μ₀I/(2πx)，v 与 B 垂直，微元电动势 dε = vB dx。沿棒从 A 端积分到另一端，x 由 a 到 a+l：ε = ∫(a→a+l) μ₀Iv/(2πx) dx = μ₀Iv/(2π) ln((a+l)/a)。"
+  },
+  {
+    id: 16,
+    module: "电磁感应",
+    type: "fill",
+    prompt: "长直导线通有电流 I，附近有一半径 b 的半圆环导线（a > b），半圆环圆心到导线距离为 a，端点连线垂直于导线。半圆环以速度 v 平行导线平动，半圆环内感应电动势大小 ε = ______。",
+    answerText: "μ₀Iv/(2π)·ln((a+b)/(a−b))",
+    accepted: [
+      "μ0Iv/(2π) ln((a+b)/(a-b))",
+      "μ0Iv/(2π)ln((a+b)/(a-b))",
+      "μ0Iv ln((a+b)/(a-b))/(2π)",
+      "μ0Iv/(2π) ln((b+a)/(a-b))",
+      "mu0 I v/(2pi) ln((a+b)/(a-b))"
+    ],
+    placeholder: "例如：μ0Iv/(2π)·ln((a+b)/(a−b))",
+    unit: "",
+    explanation: "补辅助线 MN 构成闭合回路。半圆环平动时回路磁通不变，总电动势为零，所以 ε半圆环 = ε_MN。MN 上 x 从 a−b 到 a+b：ε = ∫ μ₀Iv/(2πx) dx = μ₀Iv/(2π) ln((a+b)/(a−b))。"
+  },
+  {
+    id: 17,
+    module: "电磁感应",
+    type: "fill",
+    prompt: "一自感线圈中的电流在 0.002 s 内均匀地由 10 A 增加到 12 A，此过程中线圈中的自感电动势为 400 V，则线圈的自感系数 L = ______。",
+    answerText: "0.4 H",
+    accepted: [
+      "0.4",
+      "0.40",
+      "0.400",
+      "0.4H",
+      "0.40H"
+    ],
+    placeholder: "输入数值",
+    unit: "H",
+    explanation: "dI/dt = (12−10)/0.002 = 1000 A/s。由 |ε| = L·dI/dt，得 L = 400/1000 = 0.4 H。"
+  },
+
+  // ==================== 波动光学 ====================
+  {
+    id: 18,
+    module: "波动光学",
+    type: "choice",
+    prompt: "双缝干涉实验中，两缝宽度原来相等。若将其中一缝宽度略变窄（缝中心位置不变），则：",
+    options: [
+      "干涉条纹间距变宽",
+      "干涉条纹间距变窄",
+      "条纹间距不变，但原极小处光强不再为零",
+      "不再发生干涉现象"
+    ],
+    answer: 2,
+    explanation: "条纹间距 Δx = Dλ/d 只由双缝间距 d 等决定，一缝变窄不改变 d，所以间距不变；但两缝透射振幅不等，极小处不能完全相消，光强不再为零，条纹可见度下降。"
+  },
+  {
+    id: 19,
+    module: "波动光学",
+    type: "choice",
+    prompt: "波长为 λ 的单色平行光垂直入射到宽为 a 的单缝上。若衍射角 θ 满足 a sinθ = λ，则对应：",
+    options: [
+      "中央明纹中心",
+      "第一级暗纹",
+      "第一级明纹",
+      "第二级暗纹"
+    ],
+    answer: 1,
+    explanation: "单缝衍射暗纹条件为 a sinθ = ±kλ（k = 1,2,…）。k = 1 对应第一级暗纹；中央明纹位于两侧第一级暗纹之间。"
+  },
+  {
+    id: 20,
+    module: "波动光学",
+    type: "choice",
+    prompt: "波长 λ = 600 nm 的单色光垂直入射光栅，测得第二级主极大满足 sinθ = 0.20，且第四级缺级，则光栅常数 d = a+b 为：",
+    options: [
+      "2.4 μm",
+      "4.0 μm",
+      "6.0 μm",
+      "12 μm"
+    ],
+    answer: 2,
+    explanation: "由光栅方程 d sinθ = kλ，取 k = 2：d = 2λ/sinθ = 2×600 nm/0.20 = 6000 nm = 6.0 μm。第四级缺级说明 d/a = 4，可进一步得 a = 1.5 μm。"
+  },
+  {
+    id: 21,
+    module: "波动光学",
+    type: "choice",
+    prompt: "一束自然光垂直通过两个偏振片，两偏振片的偏振化方向夹角为 60°。若入射自然光强为 I₀，则出射光强为：",
+    options: [
+      "I₀/2",
+      "I₀/4",
+      "I₀/8",
+      "I₀/16"
+    ],
+    answer: 2,
+    explanation: "自然光通过第一偏振片后光强减半：I₁ = I₀/2。再由马吕斯定律，I = I₁cos²60° = (I₀/2)×(1/4) = I₀/8。"
+  },
+  {
+    id: 22,
+    module: "波动光学",
+    type: "fill",
+    prompt: "薄膜厚度为 e、折射率为 n₂，置于折射率 n₁ 和 n₃ 的介质之间，且 n₁ < n₂ > n₃。单色光垂直入射，λ 为真空中的波长。考虑半波损失，薄膜上下表面反射光的光程差 Δ = ______。",
+    answerText: "2n₂e ± λ/2",
+    accepted: [
+      "2n2e+λ/2",
+      "2n2e−λ/2",
+      "2n2e-λ/2",
+      "2n2e±λ/2",
+      "2n2e + λ/2"
+    ],
+    placeholder: "例如：2n2e ± λ/2",
+    unit: "",
+    explanation: "上表面由 n₁ 射向 n₂（光密）反射，有 π 半波损失；下表面由 n₂ 射向 n₃（光疏）反射，无半波损失，净损失一次。所以 Δ = 2n₂e ± λ/2（+、−两种写法只差一个 λ，干涉条件相同）。"
+  },
+  {
+    id: 23,
+    module: "波动光学",
+    type: "fill",
+    prompt: "用波长为 λ 的单色光垂直照射牛顿环装置，透镜与平板玻璃之间为空气膜。从中央向外数，第 k 个暗环（不计中央暗斑）对应的空气膜厚度 e = ______。",
+    answerText: "kλ/2",
+    accepted: [
+      "kλ/2",
+      "λk/2",
+      "k*λ/2",
+      "k λ/2"
+    ],
+    placeholder: "例如：kλ/2",
+    unit: "",
+    explanation: "反射光在下表面有半波损失，暗环条件为 2e + λ/2 = (2k+1)λ/2，得 e = kλ/2（k = 0,1,2,…）。中央暗斑对应 k = 0；不计中央暗斑后的第 k 个暗环对应同一级的 k。"
+  },
+  {
+    id: 24,
+    module: "波动光学",
+    type: "fill",
+    prompt: "波长 λ = 600 nm 的单色光垂直入射到缝宽 a = 0.60 mm 的单缝上，缝后放焦距 f = 0.60 m 的透镜，在焦平面上观察衍射图样。中央明纹的宽度为 ______。",
+    answerText: "1.2 mm",
+    accepted: [
+      "1.2",
+      "1.20",
+      "1.2mm",
+      "1.20mm"
+    ],
+    placeholder: "输入数值",
+    unit: "mm",
+    explanation: "中央明纹宽度 Δx = 2fλ/a = 2×0.60×600×10⁻⁹/(0.60×10⁻³) = 1.2×10⁻³ m = 1.2 mm。"
+  },
+  {
+    id: 25,
+    module: "波动光学",
+    type: "fill",
+    prompt: "光从空气入射到折射率 n = √3 的介质表面，布儒斯特角 θ_B = ______。",
+    answerText: "60°",
+    accepted: [
+      "60",
+      "60°",
+      "60度",
+      "π/3",
+      "pi/3"
+    ],
+    placeholder: "输入角度",
+    unit: "°",
+    explanation: "布儒斯特角满足 tanθ_B = n = √3，所以 θ_B = 60°。此时反射光是完全线偏振光，振动方向垂直于入射面；折射光为部分偏振光。"
+  },
+  {
+    id: 26,
+    module: "波动光学",
+    type: "fill",
+    prompt: "用空气劈尖干涉检测工件表面，单色光垂直入射。若观察到干涉条纹向劈尖尖端（薄处）弯曲，则工件表面对应处是 ______（填“凸起”或“凹陷”）。",
+    answerText: "凹陷",
+    accepted: [
+      "凹陷",
+      "凹",
+      "下凹",
+      "凹下"
+    ],
+    placeholder: "输入“凸起”或“凹陷”",
+    unit: "",
+    explanation: "同一条纹对应相同的空气膜厚度。条纹向薄处（尖端）弯曲，说明该处膜厚比正常情况下大，即工件表面下凹，因此是凹陷。"
+  },
+
+  // ==================== 量子物理初步 ====================
+  {
+    id: 27,
+    module: "量子物理初步",
+    type: "choice",
+    prompt: "用频率为 ν 的单色光照射某金属，逸出光电子的最大初动能为 E_k。若改用频率为 2ν 的单色光照射同一金属，则最大初动能为：",
+    options: [
+      "2E_k",
+      "2hν − E_k",
+      "hν − E_k",
+      "hν + E_k"
+    ],
+    answer: 3,
+    explanation: "由光电效应方程 hν = A + E_k，得逸出功 A = hν − E_k。改用 2ν 后：E_k′ = 2hν − A = 2hν − (hν − E_k) = hν + E_k。"
+  },
+  {
+    id: 28,
+    module: "量子物理初步",
+    type: "choice",
+    prompt: "关于康普顿效应，下列说法正确的是：",
+    options: [
+      "散射光波长均比入射光短，且随散射角增大而减小",
+      "散射光波长均与入射光相同，与散射角无关",
+      "散射光中只有波长变长的成分，且与散射体性质有关",
+      "散射光中有些波长比入射光长，随散射角增大而增大；也有波长不变的成分，且与散射体性质无关"
+    ],
+    answer: 3,
+    explanation: "康普顿散射满足 Δλ = λ_C(1−cosφ)，波长增量随散射角 φ 增大而增大；φ = 0 时不变。散射光中既有波长变长的成分，也有波长不变的成分，且波长变化与散射体性质无关。"
+  },
+  {
+    id: 29,
+    module: "量子物理初步",
+    type: "fill",
+    prompt: "某金属的逸出功 A = 2.2 eV，用单色光照射，测得遏止电压大小 U_a = 5.0 V，则入射光的光子能量为 ______。",
+    answerText: "7.2 eV",
+    accepted: [
+      "7.2",
+      "7.20",
+      "7.2eV",
+      "7.20eV"
+    ],
+    placeholder: "输入数值",
+    unit: "eV",
+    explanation: "光电效应方程为 hν = A + E_kmax，且 E_kmax = eU_a = 5.0 eV。所以 hν = 2.2 + 5.0 = 7.2 eV。"
+  },
+  {
+    id: 30,
+    module: "量子物理初步",
+    type: "fill",
+    prompt: "静止质量为 m 的电子经电压 U 加速（不考虑相对论效应），其德布罗意波长 λ = ______（用 h、m、e、U 表示）。",
+    answerText: "h/√(2meU)",
+    accepted: [
+      "h/√(2meU)",
+      "h/sqrt(2meU)",
+      "h/√(2m e U)",
+      "h/(sqrt(2meU))",
+      "h/(2meU)^(1/2)"
+    ],
+    placeholder: "例如：h/√(2meU)",
+    unit: "",
+    explanation: "电子加速后动能 eU = p²/(2m)，故动量 p = √(2meU)。由德布罗意关系 λ = h/p，得 λ = h/√(2meU)。"
+  }
+];
+
+</script>
+  <script>
+/* 大物考点小测 · 答题逻辑 */
+(function () {
+  "use strict";
+
+  const QUESTIONS = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const MODULE_ORDER = ["静电场", "稳恒磁场", "电磁感应", "波动光学", "量子物理初步"];
+  const MODULE_DESC = {
+    "静电场": "场强 · 高斯定理 · 电势 · 导体",
+    "稳恒磁场": "毕奥-萨伐尔 · 安培环路 · 磁矩",
+    "电磁感应": "法拉第定律 · 动生/感生电动势 · 自感",
+    "波动光学": "干涉 · 衍射 · 偏振",
+    "量子物理初步": "光电效应 · 康普顿 · 德布罗意"
+  };
+
+  const state = {
+    submitted: false,
+    answers: {},
+    results: {},
+    onlyWrong: false,
+    correctCount: 0,
+    wrongCount: 0,
+    missedCount: 0,
+    startTime: 0,
+    elapsed: 0,
+    timerId: null
+  };
+
+  const $ = (selector, root) => (root || document).querySelector(selector);
+  const $$ = (selector, root) => Array.prototype.slice.call((root || document).querySelectorAll(selector));
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  /* 归一化填空答案：兼容上下标、常见希腊字母英文名、sqrt、空格和乘号 */
+  function normalize(value) {
+    if (value === undefined || value === null) return "";
+    let s = String(value).normalize("NFKC").toLowerCase();
+    s = s.replace(/[−–—]/g, "-");
+    s = s.replace(/[×·•⋅*]/g, "");
+    s = s.replace(/\s+/g, "");
+    s = s.replace(/[µμ]/g, "μ");
+    s = s.replace(/[ϵ]/g, "ε");
+    s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (ch) {
+      return String("₀₁₂₃₄₅₆₇₈₉".indexOf(ch));
+    });
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (ch) {
+      return "^" + String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch));
+    });
+    s = s.replace(/[_^{}]/g, "");
+    s = s.replace(/\\/g, "");
+    s = s.replace(/rho/g, "ρ");
+    s = s.replace(/epsilon/g, "ε");
+    s = s.replace(/eps/g, "ε");
+    s = s.replace(/lambda/g, "λ");
+    s = s.replace(/mu/g, "μ");
+    s = s.replace(/pi/g, "π");
+    s = s.replace(/omega/g, "ω");
+    s = s.replace(/theta/g, "θ");
+    s = s.replace(/phi/g, "φ");
+    s = s.replace(/alpha/g, "α");
+    s = s.replace(/beta/g, "β");
+    s = s.replace(/gamma/g, "γ");
+    s = s.replace(/sqrt/g, "√");
+    s = s.replace(/度/g, "°");
+    return s;
+  }
+
+  function formatTime(ms) {
+    const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+  }
+
+  function updateTimerDisplay() {
+    const timer = $("#timer");
+    if (timer) timer.textContent = formatTime(state.elapsed);
+  }
+
+  function startTimer() {
+    if (state.timerId) clearInterval(state.timerId);
+    state.startTime = Date.now();
+    state.elapsed = 0;
+    updateTimerDisplay();
+    state.timerId = setInterval(function () {
+      if (!state.submitted) {
+        state.elapsed = Date.now() - state.startTime;
+        updateTimerDisplay();
+      }
+    }, 500);
+  }
+
+  function stopTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+    state.elapsed = Date.now() - state.startTime;
+    updateTimerDisplay();
+  }
+
+  function isAnswered(question) {
+    const answer = state.answers[question.id];
+    if (question.type === "choice") {
+      return typeof answer === "number" && answer >= 0;
+    }
+    return typeof answer === "string" && answer.trim() !== "";
+  }
+
+  function renderOptions(question) {
+    return (
+      '<div class="options" role="radiogroup" aria-label="选项">' +
+      question.options
+        .map(function (option, index) {
+          return (
+            '<label class="option" data-value="' + index + '">' +
+            '<input type="radio" name="q-' + question.id + '" value="' + index + '" aria-label="' +
+            esc(LETTERS[index] + ". " + option) + '">' +
+            '<span class="option-letter">' + LETTERS[index] + "</span>" +
+            '<span class="option-text">' + esc(option) + "</span>" +
+            "</label>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function renderFill(question) {
+    const unit = question.unit ? '<span class="fill-unit">' + esc(question.unit) + "</span>" : "";
+    return (
+      '<div class="fill-row">' +
+      '<input class="fill-input" type="text" id="fill-' + question.id + '" name="q-' + question.id +
+      '" placeholder="' + esc(question.placeholder || "输入答案") +
+      '" autocomplete="off" spellcheck="false" aria-label="第 ' + question.id + ' 题填空答案">' +
+      unit +
+      "</div>"
+    );
+  }
+
+  function createQuestionCard(question) {
+    const card = document.createElement("article");
+    card.className = "question-card";
+    card.id = "q-" + question.id;
+    card.dataset.id = String(question.id);
+    card.dataset.type = question.type;
+
+    const typeLabel = question.type === "choice" ? "单选题" : "填空题";
+    card.innerHTML =
+      '<div class="question-top">' +
+      '<div class="q-number">' + String(question.id).padStart(2, "0") + "</div>" +
+      '<div class="q-tags">' +
+      '<span class="tag tag-type">' + typeLabel + "</span>" +
+      '<span class="tag tag-module">' + esc(question.module) + "</span>" +
+      "</div>" +
+      '<span class="q-status"></span>' +
+      "</div>" +
+      '<p class="q-prompt">' + esc(question.prompt) + "</p>" +
+      (question.type === "choice" ? renderOptions(question) : renderFill(question)) +
+      '<div class="feedback" hidden></div>';
+
+    if (question.type === "choice") {
+      $$('input[type="radio"]', card).forEach(function (input) {
+        input.addEventListener("change", function (event) {
+          if (state.submitted) return;
+          state.answers[question.id] = Number(event.target.value);
+          $$(".option", card).forEach(function (option) {
+            option.classList.remove("is-selected");
+          });
+          const label = event.target.closest(".option");
+          if (label) label.classList.add("is-selected");
+          updateProgress();
+        });
+      });
+    } else {
+      const input = $(".fill-input", card);
+      if (input) {
+        input.addEventListener("input", function (event) {
+          if (state.submitted) return;
+          state.answers[question.id] = event.target.value;
+          updateProgress();
+        });
+      }
+    }
+
+    return card;
+  }
+
+  function renderQuestions() {
+    const root = $("#questionsRoot");
+    if (!root) return;
+    root.innerHTML = "";
+
+    MODULE_ORDER.forEach(function (module, moduleIndex) {
+      const moduleQuestions = QUESTIONS.filter(function (question) {
+        return question.module === module;
+      });
+      if (!moduleQuestions.length) return;
+
+      const section = document.createElement("section");
+      section.className = "module-section";
+      section.dataset.module = module;
+      section.innerHTML =
+        '<div class="module-head">' +
+        '<div class="module-index">' + String(moduleIndex + 1).padStart(2, "0") + "</div>" +
+        "<div>" +
+        "<h3>" + esc(module) + "</h3>" +
+        "<p>" + esc(MODULE_DESC[module] || "") + "</p>" +
+        "</div>" +
+        '<span class="module-count">' + moduleQuestions.length + " 题</span>" +
+        "</div>";
+
+      moduleQuestions.forEach(function (question) {
+        section.appendChild(createQuestionCard(question));
+      });
+      root.appendChild(section);
+    });
+  }
+
+  function renderAnswerGrid() {
+    const grid = $("#answerGrid");
+    if (!grid) return;
+    grid.innerHTML = QUESTIONS.map(function (question) {
+      return (
+        '<button class="answer-cell" type="button" data-id="' + question.id +
+        '" aria-label="跳转到第 ' + question.id + ' 题">' + question.id + "</button>"
+      );
+    }).join("");
+
+    $$(".answer-cell", grid).forEach(function (button) {
+      button.addEventListener("click", function () {
+        const card = document.getElementById("q-" + button.dataset.id);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function updateGrid() {
+    $$(".answer-cell").forEach(function (button) {
+      const id = Number(button.dataset.id);
+      const question = QUESTIONS.find(function (item) { return item.id === id; });
+      button.className = "answer-cell";
+      if (!question) return;
+
+      if (state.submitted) {
+        const result = state.results[id];
+        if (!result) return;
+        if (result.isCorrect) button.classList.add("is-correct");
+        else if (result.answered) button.classList.add("is-wrong");
+        else button.classList.add("is-missed");
+      } else if (isAnswered(question)) {
+        button.classList.add("is-answered");
+      }
+    });
+  }
+
+  function updateModuleFilters() {
+    $$(".module-section").forEach(function (section) {
+      const cards = $$(".question-card", section);
+      const allCorrect = cards.length > 0 && cards.every(function (card) {
+        return card.classList.contains("is-correct");
+      });
+      section.classList.toggle("all-correct", allCorrect);
+    });
+  }
+
+  function updateProgress() {
+    const total = QUESTIONS.length;
+    const countBadge = $("#answeredCount");
+    const progressBar = $("#progressBar");
+    const progress = $("#progress");
+    const hint = $("#unansweredHint");
+    const bottomHint = $("#bottomHint");
+
+    if (state.submitted) {
+      if (countBadge) countBadge.textContent = "已提交";
+      if (progressBar) progressBar.style.width = "100%";
+      if (progress) progress.setAttribute("aria-valuenow", String(total));
+      const bad = state.wrongCount + state.missedCount;
+      const text = bad > 0
+        ? "答对 " + state.correctCount + " 题，错/漏 " + bad + " 题"
+        : "全部答对，太棒了！";
+      if (hint) {
+        hint.textContent = text;
+        hint.classList.toggle("is-warning", bad > 0);
+      }
+      if (bottomHint) bottomHint.textContent = text;
+    } else {
+      const answered = QUESTIONS.filter(isAnswered).length;
+      if (countBadge) countBadge.textContent = answered + " / " + total;
+      const percent = total ? (answered / total) * 100 : 0;
+      if (progressBar) progressBar.style.width = percent + "%";
+      if (progress) progress.setAttribute("aria-valuenow", String(answered));
+      const remaining = total - answered;
+      const text = remaining > 0 ? "还有 " + remaining + " 题未作答" : "已全部作答，可以提交";
+      if (hint) {
+        hint.textContent = text;
+        hint.classList.toggle("is-warning", false);
+      }
+      if (bottomHint) bottomHint.textContent = text;
+    }
+
+    updateGrid();
+  }
+
+  function submitQuiz() {
+    if (state.submitted) return;
+
+    state.submitted = true;
+    stopTimer();
+    document.body.classList.add("submitted");
+
+    let correct = 0;
+    let wrong = 0;
+    let missed = 0;
+    state.results = {};
+
+    QUESTIONS.forEach(function (question) {
+      const card = document.getElementById("q-" + question.id);
+      if (!card) return;
+      const answer = state.answers[question.id];
+      const answered = isAnswered(question);
+      let isCorrect = false;
+      let userDisplay = "未作答";
+      let correctDisplay = "";
+
+      if (question.type === "choice") {
+        correctDisplay = LETTERS[question.answer] + ". " + question.options[question.answer];
+        if (answered) {
+          const selected = Number(answer);
+          userDisplay = LETTERS[selected] + ". " + question.options[selected];
+          isCorrect = selected === question.answer;
+        }
+
+        $$(".option", card).forEach(function (option) {
+          const value = Number(option.dataset.value);
+          if (value === question.answer) option.classList.add("is-correct");
+          if (answered && value === Number(answer) && value !== question.answer) {
+            option.classList.add("is-wrong");
+          }
+          const input = $('input[type="radio"]', option);
+          if (input) input.disabled = true;
+        });
+      } else {
+        correctDisplay = question.answerText;
+        if (answered) {
+          userDisplay = String(answer).trim();
+          const normalized = normalize(userDisplay);
+          const accepted = Array.isArray(question.accepted) ? question.accepted : [];
+          isCorrect =
+            normalize(question.answerText) === normalized ||
+            accepted.some(function (item) {
+              return normalize(item) === normalized;
+            });
+        }
+
+        const input = $(".fill-input", card);
+        const row = $(".fill-row", card);
+        if (input) input.disabled = true;
+        if (row) {
+          row.classList.add(isCorrect ? "is-correct" : (answered ? "is-wrong" : "is-missed"));
+        }
+      }
+
+      if (isCorrect) correct += 1;
+      else if (answered) wrong += 1;
+      else missed += 1;
+
+      state.results[question.id] = {
+        isCorrect: isCorrect,
+        answered: answered,
+        userDisplay: userDisplay,
+        correctDisplay: correctDisplay
+      };
+
+      card.classList.add("is-submitted");
+      card.classList.add(isCorrect ? "is-correct" : (answered ? "is-wrong" : "is-missed"));
+      const status = $(".q-status", card);
+      if (status) status.textContent = isCorrect ? "✓ 正确" : (answered ? "✕ 错误" : "! 漏答");
+
+      const feedback = $(".feedback", card);
+      if (feedback) {
+        const feedbackClass = isCorrect ? "is-correct" : (answered ? "is-wrong" : "is-missed");
+        const icon = isCorrect ? "✓" : (answered ? "✕" : "!");
+        const title = isCorrect ? "回答正确" : (answered ? "回答错误" : "未作答");
+        feedback.classList.add(feedbackClass);
+        feedback.hidden = false;
+        feedback.innerHTML =
+          '<div class="feedback-head">' +
+          '<span class="feedback-icon">' + icon + "</span>" +
+          '<span class="feedback-title">' + title + "</span>" +
+          "</div>" +
+          '<div class="answer-compare">' +
+          '<div class="answer-item"><span>你的答案</span><strong>' + esc(userDisplay) + "</strong></div>" +
+          '<div class="answer-item correct"><span>正确答案</span><strong>' + esc(correctDisplay) + "</strong></div>" +
+          "</div>" +
+          '<div class="explanation">' +
+          '<span class="explanation-label">解析</span>' +
+          "<p>" + esc(question.explanation) + "</p>" +
+          "</div>";
+      }
+    });
+
+    state.correctCount = correct;
+    state.wrongCount = wrong;
+    state.missedCount = missed;
+
+    const total = QUESTIONS.length;
+    const score = total ? Math.round((correct / total) * 100) : 0;
+    const scoreRing = $("#scoreRing");
+    if (scoreRing) scoreRing.style.setProperty("--score", String(score));
+    const scoreValue = $("#scoreValue");
+    if (scoreValue) scoreValue.textContent = String(score);
+    const resultSummary = $("#resultSummary");
+    if (resultSummary) resultSummary.textContent = "答对 " + correct + " 题 / 共 " + total + " 题";
+    const resultCorrect = $("#resultCorrect");
+    if (resultCorrect) resultCorrect.textContent = String(correct);
+    const resultWrong = $("#resultWrong");
+    if (resultWrong) resultWrong.textContent = String(wrong);
+    const resultMissed = $("#resultMissed");
+    if (resultMissed) resultMissed.textContent = String(missed);
+    const resultTime = $("#resultTime");
+    if (resultTime) resultTime.textContent = formatTime(state.elapsed);
+    const resultBanner = $("#resultBanner");
+    if (resultBanner) resultBanner.hidden = false;
+
+    const submitBtn = $("#submitBtn");
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "已提交";
+    }
+    const bottomSubmitBtn = $("#bottomSubmitBtn");
+    if (bottomSubmitBtn) {
+      bottomSubmitBtn.disabled = true;
+      bottomSubmitBtn.textContent = "已提交";
+    }
+    const redoBtn = $("#redoBtn");
+    if (redoBtn) redoBtn.hidden = false;
+    const wrongOnlyBtn = $("#wrongOnlyBtn");
+    const resultWrongBtn = $("#resultWrongBtn");
+    const hasWrong = wrong + missed > 0;
+    if (wrongOnlyBtn) {
+      wrongOnlyBtn.hidden = false;
+      wrongOnlyBtn.disabled = !hasWrong;
+      wrongOnlyBtn.textContent = hasWrong ? "只看错题" : "全部正确";
+    }
+    if (resultWrongBtn) {
+      resultWrongBtn.disabled = !hasWrong;
+      resultWrongBtn.textContent = hasWrong ? "只看错题" : "全部正确";
+    }
+
+    updateProgress();
+    updateModuleFilters();
+
+    if (resultBanner) {
+      setTimeout(function () {
+        resultBanner.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    }
+  }
+
+  function toggleWrongOnly() {
+    if (!state.submitted) return;
+    if (state.wrongCount + state.missedCount === 0) return;
+    state.onlyWrong = !state.onlyWrong;
+    document.body.classList.toggle("only-wrong", state.onlyWrong);
+    const label = state.onlyWrong ? "显示全部" : "只看错题";
+    const wrongOnlyBtn = $("#wrongOnlyBtn");
+    const resultWrongBtn = $("#resultWrongBtn");
+    if (wrongOnlyBtn) wrongOnlyBtn.textContent = label;
+    if (resultWrongBtn) resultWrongBtn.textContent = label;
+
+    if (state.onlyWrong) {
+      const firstWrong = document.querySelector(".question-card.is-wrong, .question-card.is-missed");
+      if (firstWrong) {
+        setTimeout(function () {
+          firstWrong.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      }
+    }
+  }
+
+  function resetQuiz() {
+    state.submitted = false;
+    state.answers = {};
+    state.results = {};
+    state.onlyWrong = false;
+    state.correctCount = 0;
+    state.wrongCount = 0;
+    state.missedCount = 0;
+    document.body.classList.remove("submitted", "only-wrong");
+
+    const resultBanner = $("#resultBanner");
+    if (resultBanner) resultBanner.hidden = true;
+    const submitBtn = $("#submitBtn");
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "提交答案";
+    }
+    const bottomSubmitBtn = $("#bottomSubmitBtn");
+    if (bottomSubmitBtn) {
+      bottomSubmitBtn.disabled = false;
+      bottomSubmitBtn.textContent = "提交答案";
+    }
+    const redoBtn = $("#redoBtn");
+    if (redoBtn) redoBtn.hidden = true;
+    const wrongOnlyBtn = $("#wrongOnlyBtn");
+    if (wrongOnlyBtn) {
+      wrongOnlyBtn.hidden = true;
+      wrongOnlyBtn.disabled = false;
+      wrongOnlyBtn.textContent = "只看错题";
+    }
+    const resultWrongBtn = $("#resultWrongBtn");
+    if (resultWrongBtn) {
+      resultWrongBtn.disabled = false;
+      resultWrongBtn.textContent = "只看错题";
+    }
+
+    renderQuestions();
+    renderAnswerGrid();
+    updateProgress();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bindStaticEvents() {
+    const submitBtn = $("#submitBtn");
+    if (submitBtn) submitBtn.addEventListener("click", submitQuiz);
+    const bottomSubmitBtn = $("#bottomSubmitBtn");
+    if (bottomSubmitBtn) bottomSubmitBtn.addEventListener("click", submitQuiz);
+    const redoBtn = $("#redoBtn");
+    if (redoBtn) redoBtn.addEventListener("click", resetQuiz);
+    const resultRedoBtn = $("#resultRedoBtn");
+    if (resultRedoBtn) resultRedoBtn.addEventListener("click", resetQuiz);
+    const wrongOnlyBtn = $("#wrongOnlyBtn");
+    if (wrongOnlyBtn) wrongOnlyBtn.addEventListener("click", toggleWrongOnly);
+    const resultWrongBtn = $("#resultWrongBtn");
+    if (resultWrongBtn) resultWrongBtn.addEventListener("click", toggleWrongOnly);
+
+    const infoDialog = $("#infoDialog");
+    const infoBtn = $("#infoBtn");
+    const closeInfoBtn = $("#closeInfoBtn");
+    if (infoBtn && infoDialog) {
+      infoBtn.addEventListener("click", function () {
+        if (typeof infoDialog.showModal === "function") infoDialog.showModal();
+        else infoDialog.setAttribute("open", "");
+      });
+    }
+    if (closeInfoBtn && infoDialog) {
+      closeInfoBtn.addEventListener("click", function () {
+        if (typeof infoDialog.close === "function") infoDialog.close();
+        else infoDialog.removeAttribute("open");
+      });
+    }
+    if (infoDialog) {
+      infoDialog.addEventListener("click", function (event) {
+        if (event.target === infoDialog) {
+          if (typeof infoDialog.close === "function") infoDialog.close();
+          else infoDialog.removeAttribute("open");
+        }
+      });
+    }
+  }
+
+  function init() {
+    if (!QUESTIONS.length) {
+      const root = $("#questionsRoot");
+      if (root) {
+        root.innerHTML = '<div class="question-card"><p class="q-prompt">题库加载失败：请确认 questions.js 与 index.html 在同一目录。</p></div>';
+      }
+      return;
+    }
+    bindStaticEvents();
+    renderQuestions();
+    renderAnswerGrid();
+    updateProgress();
+    startTimer();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
